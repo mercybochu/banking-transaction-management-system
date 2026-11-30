@@ -1,0 +1,84 @@
+{
+  "info": {
+    "name": "Banking Transaction Management System",
+    "_postman_id": "a2b1c3d4-e5f6-4789-9012-banking",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080/api"},
+    {"key": "token", "value": ""},
+    {"key": "accountNumber", "value": ""},
+    {"key": "toAccountNumber", "value": ""}
+  ],
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"name\":\"Mercy\",\"email\":\"mercy@example.com\",\"password\":\"password123\"}"},
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"email\":\"mercy@example.com\",\"password\":\"password123\"}"},
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "Create Account",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{baseUrl}}/banking/accounts"
+      }
+    },
+    {
+      "name": "My Accounts",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{baseUrl}}/banking/accounts"
+      }
+    },
+    {
+      "name": "Deposit",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"amount\":1000}"},
+        "url": "{{baseUrl}}/banking/accounts/{{accountNumber}}/deposit"
+      }
+    },
+    {
+      "name": "Withdraw",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"amount\":100}"},
+        "url": "{{baseUrl}}/banking/accounts/{{accountNumber}}/withdraw"
+      }
+    },
+    {
+      "name": "Transfer",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}, {"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\"toAccountNumber\":\"{{toAccountNumber}}\",\"amount\":250}"},
+        "url": "{{baseUrl}}/banking/accounts/{{accountNumber}}/transfer"
+      }
+    },
+    {
+      "name": "Transaction History",
+      "request": {
+        "method": "GET",
+        "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+        "url": "{{baseUrl}}/banking/accounts/{{accountNumber}}/transactions"
+      }
+    }
+  ]
+}
